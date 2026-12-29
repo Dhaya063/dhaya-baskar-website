@@ -11,6 +11,8 @@
         </script>
         
         <meta charset="UTF-8">
+        <!-- Lets the CSS hide scroll-animated content only when JavaScript can reveal it -->
+        <script>document.documentElement.classList.add('js');</script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
          <!-- Meta Tags -->
          <meta name="title" property="og:title" content="Dhaya Baskar Portfolio">
@@ -39,16 +41,16 @@
         <nav class="sidebar">
             <div class="logo">
                 <a href="index.html" class="logo-short animate-on-scroll zoomIn" alt="Dhaya Baskar">DB</a>
-                <a href="#" class="logo-name animate-on-scroll zoomIn" alt="Dhaya Baskar">Dhaya Baskar</a>
+                <a href="index.html" class="logo-name animate-on-scroll zoomIn">Dhaya Baskar</a>
                   <p class="animate-on-scroll zoomIn">Web Developer</p>
 
-                  <div class="burger-menu">
-                    <i class="fa-solid fa-bars"></i>
-                </div>
+                  <button type="button" class="burger-menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
                 
                 </div> 
             
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
                 <li><a href="about.html"><i class="fa-solid fa-image-portrait"></i><span>About</span></a></li>
                 <li><a href="project.html"><i class="fa-solid fa-laptop-code"></i><span>Projects</span></a></li>

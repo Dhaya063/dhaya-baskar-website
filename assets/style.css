@@ -7,7 +7,6 @@
     text-decoration: none;
     box-sizing: border-box;
     border: none;
-    outline: none;
     scroll-behavior: smooth;
     font-optical-sizing: auto;
     font-weight: 500;
@@ -15,6 +14,18 @@
     font-family: "Inter", sans-serif;
 }
 
+
+/* Visible keyboard focus (not shown on mouse clicks) */
+:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
+}
+
+/* These sit inside clipped containers, so draw the ring inwards */
+.card a:focus-visible,
+.connect-section a:focus-visible {
+    outline-offset: -3px;
+}
 
 :root {
    --text-color: rgb(255, 255, 255);
@@ -347,6 +358,7 @@ nav {
   }
 
   .resume-download-btn {
+    font-size: 18px;
     margin-top: 20px;
     padding: 10px 20px;
     border-radius: 5px;
@@ -358,15 +370,7 @@ nav {
     align-items: center; /* Center align items */
   }
   
-  .resume-download-btn a {
-    color: inherit; /* Inherit color from .resume-download-btn */
-    font-size: 18px;
-    text-decoration: none; /* Remove underline from links */
-    display: flex; /* Ensure proper alignment of text and icon */
-    align-items: center; /* Center align text and icon */
-  }
-  
-  .resume-download-btn a i {
+  .resume-download-btn i {
     margin-left: 10px;
   }
   
@@ -375,9 +379,6 @@ nav {
     color: black; /* Change text color to black on hover */
   }
   
-  .resume-download-btn a:hover {
-    color: black; /* Ensure link color changes to black on hover */
-  }
   
 
   /* Section 2 */
@@ -460,6 +461,8 @@ nav {
 } */
 
 .project-btn {
+  display: inline-block;
+  font-size: 16px;
   margin-top: 50px;
   padding: 10px 20px;
   border-radius: 5px;
@@ -469,13 +472,7 @@ nav {
   transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for color changes */
 }
 
-.project-btn a {
-  color: inherit; /* Inherit color from .project-btn */
-  font-size: 16px;
-  text-decoration: none; /* Remove underline from links */
-}
-
-.project-btn a i{
+.project-btn i{
  margin-left: 8px;
 }
 
@@ -483,10 +480,6 @@ nav {
 .project-btn:hover {
   background-color: white; /* Change background to white on hover */
   color: black; /* Change text color to black on hover */
-}
-
-.project-btn a:hover {
-  color: black; /* Ensure link color changes to black on hover */
 }
 
 
@@ -545,7 +538,8 @@ nav {
   margin-top: 50px;
 }
 
-.cta-button a{
+.cta-button{
+  display: inline-block;
   padding: 10px 20px;
   font-size: 16px;
   border-radius: 5px;
@@ -556,11 +550,11 @@ nav {
   transition: transform 0.3s ease;
 }
 
-.cta-button a i{
+.cta-button i{
   margin-left: 8px;
  }
 
-.cta-button a:hover {
+.cta-button:hover {
   /* transform: scale(1.05); */
   background-color: white;
   color: black;
@@ -910,6 +904,7 @@ nav {
 }
 .contact-cards {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   margin-bottom: 2rem;
 }
@@ -1084,6 +1079,13 @@ nav {
 /* Media Queries */
 
 
+/* Narrow laptops: three columns need a smaller gap to fit */
+@media (min-width: 1025px) and (max-width: 1100px) {
+  .stack-grid {
+    gap: 25px;
+  }
+}
+
 /* 1024px */
 @media (min-width: 768px) and (max-width: 1024px) {
 
@@ -1102,6 +1104,7 @@ nav {
 
 .boxes-container {
   gap: 25px;
+  flex-wrap: wrap;
 }
 
 .box {
@@ -1171,6 +1174,7 @@ nav {
 .contact-card h3 {
   margin-left: 50px;
   margin-right: 50px;
+  justify-content: center;
 }
 
 .contact-info {
@@ -1265,6 +1269,7 @@ display: block;
 
 .boxes-container {
   gap: 25px;
+  flex-wrap: wrap;
 }
 
 .box {
@@ -1337,13 +1342,15 @@ display: block;
   height: 60px;
 }
 
-.contact-card {
-  margin: 0 50px 50px 20px;
+.contact-card,
+.contact-card:last-child {
+  margin: 0 10px 50px 10px;
 }
 
 .contact-card h3 {
   margin-left: 50px;
   margin-right: 50px;
+  justify-content: center;
 }
 
 .contact-info {
@@ -1356,6 +1363,14 @@ display: block;
 @media (max-width: 600px) {
   .social-card {
     flex: 1 1 100%; /* Full width on smaller screens */
+  }
+
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar ul {
+    margin-left: 0;
   }
 }
 
@@ -1396,7 +1411,7 @@ display: block;
     align-self: center;
     display: flex;
     justify-content: space-between;
-    gap: 320px;
+    width: 100%;
     align-items:center;
   }
 
@@ -1619,6 +1634,7 @@ display: block;
 
 .contact-cards {
   flex-direction: column;
+  flex-wrap: nowrap;
 }
 
 .contact-title {
@@ -1626,7 +1642,7 @@ display: block;
 }
 
 .contact-card h3 {
-  margin-left: 70px;
+  justify-content: center;
 }
 
 .contact-info {
@@ -1657,7 +1673,7 @@ display: block;
   }
 }
 
-.animate-on-scroll {
+.js .animate-on-scroll {
   opacity: 0; /* Start hidden */
   transform: translateY(50px); /* Start below the viewport */
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
@@ -1711,7 +1727,7 @@ display: block;
   }
 }
 
-.animate-on-scroll {
+.js .animate-on-scroll {
   opacity: 0; /* Start hidden */
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
@@ -1738,10 +1754,34 @@ display: block;
   display: none;
   flex-direction: column;
   cursor: pointer;
+  background: none;
+  color: inherit;
+  padding: 10px;
+  margin: -10px; /* Larger tap area without moving the icon */
 }
 
 .burger-menu i {
   font-size: 24px;
   line-height: 10px;
   margin: 4px 0;
+}
+
+/* Respect the visitor's reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+
+  .js .animate-on-scroll,
+  .js .animate-on-scroll.show {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none !important;
+  }
+
+  .connect-section a:hover::before {
+    animation: none;
+    opacity: 0;
+  }
 }
