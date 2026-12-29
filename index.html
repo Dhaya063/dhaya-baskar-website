@@ -11,6 +11,8 @@
         </script>
         
         <meta charset="UTF-8">
+        <!-- Lets the CSS hide scroll-animated content only when JavaScript can reveal it -->
+        <script>document.documentElement.classList.add('js');</script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
          <!-- Meta Tags -->
          <meta name="title" property="og:title" content="Dhaya Baskar Portfolio">
@@ -39,16 +41,16 @@
             <nav class="sidebar">
                 <div class="logo">
                 <a href="index.html" class="logo-short animate-on-scroll zoomIn" alt="Dhaya Baskar">DB</a>
-                <a href="#" class="logo-name animate-on-scroll zoomIn" alt="Dhaya Baskar">Dhaya Baskar</a>
+                <a href="index.html" class="logo-name animate-on-scroll zoomIn">Dhaya Baskar</a>
                   <p class="animate-on-scroll zoomIn">Web Developer</p>
 
-                  <div class="burger-menu">
-                    <i class="fa-solid fa-bars"></i>
-                </div>
+                  <button type="button" class="burger-menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
                 
                 </div> 
 
-                <ul class="nav-links">
+                <ul class="nav-links" id="nav-links">
                     <li><a class="active" href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
                     <li><a href="about.html"><i class="fa-solid fa-image-portrait"></i><span>About</span></a></li>
                     <li><a href="project.html"><i class="fa-solid fa-laptop-code"></i><span>Projects</span></a></li>
@@ -74,9 +76,7 @@
                     Skilled in front-end technologies, I deliver detailed, scalable solutions. 
                     Let's create something great together!
                 </p>
-                <button class="resume-download-btn">
-                    <a href="assets/images/resume/Dhaya Baskar Resume.pdf" download="Dhaya Baskar Resume.pdf" target="_blank">Resume <i class="fa-solid fa-download"></i></a>
-                </button>
+                <a class="resume-download-btn" href="assets/images/resume/Dhaya Baskar Resume.pdf" download="Dhaya Baskar Resume.pdf" target="_blank">Resume <i class="fa-solid fa-download"></i></a>
                  </section>
 
             <!-- Section 2 -->
@@ -94,11 +94,11 @@
                         <a href="https://dhaya063.github.io/watch-store" target="_blank">
                             <img src="assets/images/project/Minute-Masters-Homepage.png" alt="Minute Masters Homepage">
                             <h3>Minute Masters</h3>
-                            <p>A online watch website.</p>
+                            <p>An online watch website.</p>
                         </a>
                     </div>
                 </div>
-                <button class="project-btn inter-medium"><a href="project.html">Veiw all Projects<i class="fa-solid fa-arrow-right"></i></a></button>
+                <a class="project-btn inter-medium" href="project.html">View all Projects<i class="fa-solid fa-arrow-right"></i></a>
             </section>
             
             <!-- Section 3 -->
@@ -128,7 +128,7 @@
                     </div>
                 </div>
                 <div class="button-container">
-                    <button class="cta-button inter-medium"><a href="stack.html">View all Stack<i class="fa-solid fa-arrow-right"></i></a></button>
+                    <a class="cta-button inter-medium" href="stack.html">View all Stack<i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </section>
 

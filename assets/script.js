@@ -24,13 +24,15 @@ function copyToClipboard(elementId, buttonElement) {
 document.addEventListener('DOMContentLoaded', function() {
     const animateElements = document.querySelectorAll('.animate-on-scroll');
 
+    // Reveal as soon as an element enters the screen. A percentage threshold can
+    // never be reached by sections much taller than the screen.
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('show');
             } 
         });
-    }, { threshold: 0.3 });
+    }, { rootMargin: '0px 0px -10% 0px' });
 
     animateElements.forEach(element => {
         observer.observe(element);
@@ -44,19 +46,22 @@ const burgerMenu = document.querySelector('.burger-menu');
 const navLinks = document.querySelector('.nav-links');
 const burgerIcon = burgerMenu.querySelector('i');
 
+function setMenuOpen(isOpen) {
+    navLinks.classList.toggle('active', isOpen);
+    burgerIcon.classList.toggle('fa-times', isOpen);
+    burgerIcon.classList.toggle('fa-bars', !isOpen);
+    burgerMenu.setAttribute('aria-expanded', String(isOpen));
+}
+
 burgerMenu.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    if (navLinks.classList.contains('active')) {
-        burgerIcon.classList.remove('fa-bars');
-        burgerIcon.classList.add('fa-times');
-    } else {
-        burgerIcon.classList.remove('fa-times');
-        burgerIcon.classList.add('fa-bars');
-    }
+    setMenuOpen(!navLinks.classList.contains('active'));
 });
 
-navLinks.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    burgerIcon.classList.remove('fa-times');
-    burgerIcon.classList.add('fa-bars');
+navLinks.addEventListener('click', () => setMenuOpen(false));
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+        setMenuOpen(false);
+        burgerMenu.focus();
+    }
 });
