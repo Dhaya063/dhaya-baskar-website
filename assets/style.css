@@ -370,6 +370,17 @@ nav {
     align-items: center; /* Center align items */
   }
   
+  .intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .intro-links .resume-download-btn {
+    margin-top: 0;
+  }
+
   .resume-download-btn i {
     margin-left: 10px;
   }
@@ -401,6 +412,8 @@ nav {
 }
 
 .frame {
+    display: flex;
+    flex-direction: column;
     width: 47%;
     background-color: var(--sidebar-bg-color);
     padding: 20px;
@@ -409,11 +422,10 @@ nav {
 }
 
 .frame img {
+    display: block;
     width: 100%;
-    height: 300px;
+    height: auto;
     border-radius: 5px;
-  overflow:hidden;
-  object-fit: contain;
   transition: transform 0.3s ease;
 }
 
@@ -433,6 +445,42 @@ nav {
     font-size: 16px;
     color: var(--neutral);
     text-align: left;
+}
+
+/* Tech line and links shared by the Home and Projects cards */
+.frame .project-tech {
+    margin: 12px 0 20px;
+    color: var(--text-color);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto; /* Line the links up along the bottom of each row */
+}
+
+.project-links a,
+.card .project-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 5px;
+    background-color: var(--button-bg-color);
+    color: white;
+    font-size: 16px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.project-links a:hover,
+.card .project-links a:hover {
+    background-color: white;
+    color: black;
+}
+
+.project-links i {
+    margin-left: 8px;
+    font-size: 14px;
 }
 
 /* 
@@ -489,7 +537,7 @@ nav {
   padding: 20px 0;
 }
 
-.content-section h1 {
+.content-section h2 {
   text-align: center;
   font-size: 30px;
   margin-bottom: 30px;
@@ -663,7 +711,7 @@ nav {
   margin-bottom: 30px; /* Space below the heading */
 }
 
-.education h4 {
+.education h3 {
   font-size: 24px; /* Adjust font size for h3 */
   color: var(--text-color); /* Text color */
   display: flex; /* Use flexbox for alignment */
@@ -836,26 +884,26 @@ nav {
 
 
 .card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--sidebar-bg-color);
   border: 1px solid #161616;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(126, 126, 126, 0.1);
   overflow: hidden;
   width: calc(50% - 20px); /* Adjust width for two cards per row */
-  cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card img {
   width: 100%;
-  height: 300px;
+  height: auto;
   display: block;
-  object-fit: contain;
   padding: 10px;
   border-radius: 10px;
 }
 
-.card h4 {
+.card h2 {
   font-size: 1.2rem;
   margin: 10px;
   padding: 0 0 0 20px;
@@ -864,8 +912,16 @@ nav {
 .card p {
   font-size: 18px;
   margin: 0 0 10px 10px;
-  padding: 0 0 20px 20px;
+  padding: 0 20px 20px 20px;
   color: var(--neutral);
+}
+
+.card .project-tech {
+  color: var(--text-color);
+}
+
+.card .project-links {
+  padding: 0 20px 30px 30px;
 }
 
 .card:hover {
@@ -1040,9 +1096,18 @@ nav {
   margin-bottom: 50px;
 }
 
+.stack-category {
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.stack-grid + .stack-category {
+  margin-top: 60px;
+}
+
 .stack-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Two columns */
+  grid-template-columns: repeat(3, 1fr); /* Three columns */
   gap: 50px;
 }
 
@@ -1060,6 +1125,16 @@ nav {
   width: 70px;
   height: 70px;
   margin-right: 20px;
+  object-fit: contain;
+}
+
+/* Icon used where a skill has no logo of its own */
+.stack-card i {
+  width: 70px;
+  margin-right: 20px;
+  font-size: 50px;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .stack-content h3 {
@@ -1092,10 +1167,6 @@ nav {
 
 .content {
   padding: 100px 75px 0 75px;
-}
-
-.frame img {
-    height: 220px;
 }
 
 .content-section {
@@ -1137,7 +1208,7 @@ nav {
   margin-top: 30px;
 }
 
-.education h4 {
+.education h3 {
   font-size: 22px;
 }
 
@@ -1154,7 +1225,6 @@ nav {
 }
 
 .card img {
-  height: 220px;
   padding: 20px;
 }
 
@@ -1163,12 +1233,18 @@ nav {
 }
 
 .stack-grid {
-  grid-template-columns: repeat(2, 1fr); /* Two columns */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* Two equal columns */
+  gap: 30px;
 }
 
 .stack-card img {
   width: 60px;
   height: 60px;
+}
+
+.stack-card i {
+  width: 60px;
+  font-size: 44px;
 }
 
 .contact-card h3 {
@@ -1259,10 +1335,6 @@ display: block;
   font-size: 44px;
 }
 
-.frame img {
-    height: 220px;
-}
-
 .content-section {
   padding: 20px 0;
 }
@@ -1307,7 +1379,7 @@ display: block;
   margin-top: 30px;
 }
 
-.education h4 {
+.education h3 {
   font-size: 20px;
 }
 
@@ -1324,7 +1396,6 @@ display: block;
 }
 
 .card img {
-  height: 220px;
   padding: 20px;
 }
 
@@ -1334,12 +1405,18 @@ display: block;
 }
 
 .stack-grid {
-  grid-template-columns: repeat(2, 1fr); /* Two columns */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* Two equal columns */
+  gap: 30px;
 }
 
 .stack-card img {
   width: 60px;
   height: 60px;
+}
+
+.stack-card i {
+  width: 60px;
+  font-size: 44px;
 }
 
 .contact-card,
@@ -1365,8 +1442,31 @@ display: block;
     flex: 1 1 100%; /* Full width on smaller screens */
   }
 
+  /* Two small cards per row, with the icon above the name */
   .stack-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .stack-card {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 10px;
+    text-align: center;
+  }
+
+  .stack-card img,
+  .stack-card i {
+    margin-right: 0;
+  }
+
+  .stack-card h3 {
+    font-size: 16px;
+  }
+
+  .stack-category {
+    font-size: 26px;
   }
 
   .sidebar ul {
@@ -1490,11 +1590,6 @@ display: block;
       box-shadow: 0 2px 10px rgba(181, 181, 181, 0.2);
   }
     
-  .frame img {
-      height: 150px;
-    width:100%;
-  }
-  
 
 .content-section {
   padding: 20px 0;
@@ -1552,7 +1647,7 @@ display: block;
   margin-top: 30px;
 }
 
-.education h4 {
+.education h3 {
   font-size: 20px;
 }
 
@@ -1592,9 +1687,31 @@ display: block;
   gap: 50px;
 }
 
+/* One card per row here, so the left-align spacer is not needed */
+.cards-container::after {
+  display: none;
+}
+
 .card {
   width: 80%;
   margin-left: 30px;
+}
+
+/* Keep both links on one line */
+.project-links {
+  gap: 8px;
+}
+
+.project-links a,
+.card .project-links a {
+  padding: 8px 10px;
+  font-size: 15px;
+}
+
+.card .project-links {
+  padding-left: 20px;
+  margin-left: 10px;
+  padding-right: 0;
 }
 
 
@@ -1605,7 +1722,6 @@ display: block;
 }
 
 .card img {
-  height: 220px;
   padding: 20px;
 }
 
@@ -1614,18 +1730,14 @@ display: block;
   padding: 0 10px 20px 20px;
 }
 
-.stack-grid {
-  grid-template-columns: repeat(1, 1fr); /* Two columns */
-}
-
-.stack-card {
-  margin-left: 50px;
-  width: 70%;
-}
-
 .stack-card img {
   width: 60px;
   height: 60px;
+}
+
+.stack-card i {
+  width: 60px;
+  font-size: 44px;
 }
 
 .contact-card {
@@ -1659,6 +1771,21 @@ display: block;
 
 }
 
+
+/* Smallest phones: give the cards the room their text needs */
+@media (max-width: 340px) {
+  .boxes-container {
+    width: 80%;
+    margin-left: 20px;
+  }
+
+  .contact-card,
+  .contact-card:last-child {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 40px 15px;
+  }
+}
 
 /* Animation */
 
